@@ -1,0 +1,1562 @@
+# LAKSHYA – Advanced Universal Exam Preparation Platform
+
+## 1. Project Overview
+
+Develop a complete, production-ready, modern Android application named **LAKSHYA** using Flutter.
+
+**Tagline:** Any Book. Any Exam. Unlimited Mock Tests.
+
+LAKSHYA is an advanced exam preparation platform that allows students to upload their own PYQ books, PDFs, scanned books, handwritten notes, coaching material and previous-year question papers and convert them into fully interactive mock tests.
+
+The application must preserve original questions, options, answers, diagrams, mathematical equations, tables, written explanations and QR-based video solutions whenever available.
+
+The primary objective is to eliminate the need for students to purchase separate test series when they already possess question banks and study material.
+
+The application must follow an offline-first architecture, minimize server costs, avoid unnecessary AI API usage and provide a premium, smooth and responsive user experience.
+
+## 2. Core Development Requirements
+
+- Develop a complete Android application using Flutter and Dart.
+- Use clean, modular, scalable architecture.
+- Maintain separation between UI, business logic, database, PDF processing, AI services and networking.
+- Prioritize offline functionality.
+- Do not require AI API calls for standard PDF-to-mock conversion.
+- Use open-source and commercially compatible libraries wherever possible.
+- Avoid unnecessary paid services.
+- Support low-end, mid-range and high-end Android devices.
+- Optimize the application for phones with limited RAM.
+- Ensure smooth scrolling, fast navigation and responsive animations.
+- Implement proper exception handling and graceful error recovery.
+- Do not implement fake features, placeholder buttons or simulated production functionality.
+- Preserve existing functional features when upgrading the application.
+
+## 3. User Interface and Design
+
+Create a premium, professional educational interface inspired by modern competitive exam preparation applications.
+
+Design requirements:
+
+- Modern Material Design 3 interface.
+- Premium typography.
+- Smooth page transitions.
+- Skeleton loading animations.
+- Rounded cards.
+- Gradient accents.
+- Glassmorphism where appropriate.
+- Clean dashboard.
+- Interactive performance graphs.
+- Responsive layouts.
+- Haptic feedback.
+- Light mode.
+- Dark mode.
+- AMOLED black mode.
+- Custom accent colours.
+- Adjustable font sizes.
+- Hindi and English language support.
+- Accessibility support.
+- Tablet-friendly layouts.
+
+Suggested colour palette:
+
+- Primary: Indigo Blue.
+- Secondary: Violet.
+- Success: Emerald Green.
+- Error: Red.
+- Warning: Amber.
+- Dark background: Deep Navy.
+- AMOLED background: Pure Black.
+
+Allow users to customize the theme, accent colour and mock test appearance.
+
+## 4. Onboarding and Authentication
+
+Create a modern onboarding experience explaining:
+
+1. Upload any book or PDF.
+2. Convert it into interactive mock tests.
+3. Attempt realistic examinations.
+4. Access AI explanations and original video solutions.
+5. Track performance and improve weak topics.
+
+Authentication options:
+
+- Google Sign-In.
+- Email authentication.
+- Guest mode.
+- Optional cloud account.
+- Persistent login sessions.
+- Forgot password.
+- Profile management.
+- Account deletion.
+- Local data export and backup.
+
+Users must be able to use core offline features without creating an account.
+
+During onboarding, allow users to select their target examination.
+
+Supported examination categories:
+
+- GATE
+- JEE Main
+- JEE Advanced
+- NEET
+- UPSC
+- SSC
+- Banking
+- Railway
+- CUET
+- CAT
+- UGC NET
+- State PSC
+- Teaching examinations
+- University examinations
+- School examinations
+- Custom examination
+
+## 5. Home Dashboard
+
+Create a personalized dashboard containing:
+
+- Continue last mock test.
+- Recently uploaded books.
+- Today's study target.
+- Quick mock test generation.
+- Daily practice questions.
+- Upcoming revision sessions.
+- Weak topics.
+- Bookmarked questions.
+- Wrong-question practice.
+- Performance summary.
+- Study streak.
+- Daily accuracy.
+- Total attempted questions.
+- Total study time.
+- Upcoming examination countdown.
+- Duel Arena shortcut.
+- Quick PDF import button.
+
+Recommended bottom navigation:
+
+1. Home
+2. Library
+3. Mock Tests
+4. Analytics
+5. Profile
+
+Additional features should be accessible through appropriate menus and dashboard shortcuts.
+
+## 6. Advanced Universal PDF Import Engine
+
+Allow users to import:
+
+- PDF documents.
+- Scanned PDF books.
+- Password-protected PDFs when the user provides the password.
+- JPG and PNG images.
+- Multiple question-paper images.
+- Handwritten notes.
+- Printed question banks.
+- DOCX documents.
+- Plain text files.
+- Camera-scanned documents.
+- Downloaded study material.
+- Files shared from other applications.
+
+Implement:
+
+- Local file picker.
+- Multiple document selection.
+- Drag-and-drop support on compatible devices.
+- PDF preview.
+- Page selection.
+- Chapter selection.
+- Import progress indicator.
+- Background processing.
+- Pause and resume processing.
+- Import cancellation.
+- Duplicate document detection.
+- File integrity checking.
+- Large PDF support.
+- Memory-efficient page-by-page processing.
+- Automatic document classification.
+- Import recovery after unexpected app closure.
+
+The engine should target large books containing hundreds or thousands of pages without loading the entire document into memory simultaneously.
+
+## 7. Zero-AI PDF-to-Mock Conversion Engine
+
+The application must support PDF-to-mock conversion without mandatory generative AI usage.
+
+Build a local parsing pipeline using:
+
+- PDF text extraction.
+- Page layout analysis.
+- Regular expressions.
+- Rule-based question detection.
+- Option detection.
+- Question numbering patterns.
+- Answer-key mapping.
+- Text normalization.
+- Local OCR.
+- Image extraction.
+- QR code detection.
+- Coordinate-based document analysis.
+
+Processing pipeline:
+
+PDF Import → Text and Image Extraction → Layout Analysis → Question Detection → Option Detection → Answer Mapping → Solution Mapping → QR Mapping → Validation → Local Question Bank → Mock Test Generation.
+
+Support multiple publisher formatting styles.
+
+Implement reusable and customizable parsing profiles.
+
+Examples of supported question patterns:
+
+- Q1, Q.1, Question 1, 1.
+- Options A, B, C, D.
+- Options (a), (b), (c), (d).
+- Roman numeral options.
+- Numbered answer choices.
+- Multi-column question layouts.
+- Chapter-wise question numbering.
+- Year-wise question sections.
+- Separate answer-key sections.
+- Solutions at the end of chapters.
+- Answers immediately below questions.
+
+Add optional AI-assisted extraction only when deterministic parsing fails.
+
+Never send an entire large PDF to an AI API unnecessarily.
+
+## 8. Advanced OCR System
+
+Implement on-device OCR for scanned PDFs and images.
+
+OCR features:
+
+- Printed English text recognition.
+- Hindi text recognition.
+- Image rotation correction.
+- Perspective correction.
+- Contrast enhancement.
+- Noise reduction.
+- Page boundary detection.
+- Image cropping.
+- Multi-column text recognition.
+- Batch OCR processing.
+- OCR confidence scores.
+- Manual OCR correction.
+
+Use local OCR technologies such as Google ML Kit where compatible.
+
+Handwriting, complex mathematical expressions and poor-quality scans must be treated as potentially uncertain.
+
+Allow users to preserve the original image when accurate text extraction is not possible.
+
+## 9. Smart Question Extraction
+
+Extract and store the following information for every question:
+
+- Unique question ID.
+- Original question number.
+- Question text.
+- Question type.
+- Answer options.
+- Correct answer.
+- Multiple correct answers.
+- Numerical answer range.
+- Subject.
+- Topic.
+- Chapter.
+- Examination name.
+- Examination year.
+- Marks.
+- Negative marks.
+- Difficulty level.
+- Original document name.
+- Original PDF page number.
+- Associated images.
+- Associated diagrams.
+- Mathematical equations.
+- Written solution.
+- QR solution link.
+- Extraction confidence.
+- Verification status.
+
+Supported question types:
+
+- MCQ: Single correct answer.
+- MSQ: Multiple correct answers.
+- NAT: Numerical answer type.
+- True or False.
+- Assertion and Reason.
+- Match the Following.
+- Fill in the Blanks.
+- Statement-based questions.
+- Passage-based questions.
+- Diagram-based questions.
+- Graph-based questions.
+- Case-study questions.
+- Subjective questions.
+- Integer-based questions.
+
+Allow manual creation of unsupported question formats.
+
+## 10. Mathematical Equations, Diagrams and Tables
+
+Preserve original educational content accurately.
+
+Support:
+
+- Mathematical equations.
+- Fractions.
+- Matrices.
+- Integrals.
+- Differentiation.
+- Logarithms.
+- Boolean algebra.
+- Chemical equations.
+- Circuit diagrams.
+- Network diagrams.
+- Graphs.
+- Flowcharts.
+- Tables.
+- Geometrical figures.
+
+Use LaTeX rendering when equations are correctly extracted.
+
+If accurate conversion is not possible, automatically crop and preserve the relevant original PDF region as an image.
+
+Users should be able to zoom, pan and expand question images.
+
+Do not allow AI or OCR to silently modify mathematical symbols or numerical values.
+
+## 11. Automatic Answer Key Detection
+
+Build an intelligent answer-key extraction and mapping engine.
+
+Support answer keys located:
+
+- Immediately after questions.
+- At the end of chapters.
+- At the end of books.
+- In separate documents.
+- Inside tables.
+- In solution sections.
+- In multi-column layouts.
+
+Automatically map answer keys to their corresponding questions.
+
+Handle duplicate question numbers across different chapters using chapter and document identifiers.
+
+Allow users to import a separate answer-key PDF.
+
+Implement answer validation and confidence scoring.
+
+Distinguish between:
+
+- Original verified book answer.
+- User-confirmed answer.
+- AI-suggested answer.
+- Unverified extracted answer.
+- Missing answer.
+
+Never present an AI-generated answer as an officially verified answer.
+
+Questions without reliable answers should be flagged for review or excluded from automatic scoring until confirmed.
+
+## 12. QR Code Solution Integration
+
+This is one of the most important features of LAKSHYA.
+
+Many PYQ books and coaching materials contain QR codes linking to video explanations.
+
+Automatically detect QR codes from:
+
+- Embedded PDF images.
+- Rendered PDF pages.
+- Scanned books.
+- Question images.
+- Solution sections.
+
+Extract QR code contents locally.
+
+Automatically associate QR codes with corresponding questions using:
+
+- Page coordinates.
+- Question proximity.
+- Layout analysis.
+- Question boundaries.
+- Publisher-specific patterns.
+- Chapter and solution references.
+
+Support:
+
+- Question-specific QR codes.
+- Chapter-specific QR codes.
+- Shared solution QR codes.
+- YouTube links.
+- Official publisher video links.
+- Educational website links.
+- Direct authorized video links.
+- Written online solution links.
+
+When a user reviews an incorrect answer, display:
+
+1. Original question.
+2. User's selected answer.
+3. Correct answer.
+4. Original written explanation.
+5. Optional AI explanation.
+6. Formula and shortcut.
+7. Original QR video solution.
+8. Original PDF page reference.
+
+Provide a **Watch Original Solution** button.
+
+If the source permits embedding, play the video inside the application.
+
+Otherwise open the original authorized website or application.
+
+Support picture-in-picture playback where permitted.
+
+Preserve publisher authentication and access restrictions.
+
+Validate QR links and warn users before opening suspicious or unsupported URLs.
+
+Never automatically execute arbitrary QR commands.
+
+Provide manual QR-to-question association when automatic mapping is uncertain.
+
+## 13. Question Verification and Editing Studio
+
+After PDF processing, display an intelligent review interface.
+
+Allow users to:
+
+- View all extracted questions.
+- Edit question text.
+- Correct answer options.
+- Change correct answers.
+- Assign subjects and chapters.
+- Change marks and negative marking.
+- Attach or replace diagrams.
+- Associate QR codes.
+- Merge incorrectly separated questions.
+- Split incorrectly combined questions.
+- Delete invalid questions.
+- Add missing questions manually.
+- Review the original PDF beside extracted content.
+- Filter low-confidence extractions.
+- Perform bulk editing.
+- Approve verified questions.
+
+Include undo and redo functionality.
+
+Show import accuracy indicators based on validation results, not fabricated percentages.
+
+## 14. Personal Digital Library
+
+Create a complete personal study library.
+
+Users should be able to:
+
+- Organize books into folders.
+- Create subject collections.
+- Create chapter collections.
+- Rename books.
+- Add custom covers.
+- Search uploaded documents.
+- View PDF documents.
+- Continue reading.
+- Bookmark pages.
+- Highlight text where supported.
+- Add personal notes.
+- View extracted questions.
+- Track question-bank size.
+- Track book completion.
+- Archive books.
+- Export personal question banks.
+- Import previously exported question banks.
+
+Display statistics for each book:
+
+- Total pages.
+- Total extracted questions.
+- Verified questions.
+- Unverified questions.
+- Total attempted questions.
+- Correct questions.
+- Incorrect questions.
+- Unattempted questions.
+- QR video solutions available.
+- Completion percentage.
+
+Support private copyrighted study material without publicly redistributing the uploaded content.
+
+## 15. Unlimited Mock Test Generation
+
+Allow users to create unlimited mock tests locally from extracted question banks.
+
+Mock test modes:
+
+- Full-book mock test.
+- Chapter-wise mock.
+- Subject-wise mock.
+- Year-wise PYQ mock.
+- Topic-wise mock.
+- Mixed-subject mock.
+- Random mock.
+- Full-length examination.
+- Custom mock.
+- Daily practice.
+- Rapid-fire practice.
+- Difficult-question mock.
+- Previously incorrect questions.
+- Unattempted questions.
+- Bookmarked questions.
+- Weak-topic mock.
+- Revision mock.
+- Adaptive mock.
+
+Allow customization of:
+
+- Number of questions.
+- Selected subjects.
+- Selected chapters.
+- Examination years.
+- Question types.
+- Difficulty level.
+- Examination duration.
+- Total marks.
+- Positive marking.
+- Negative marking.
+- Sectional timing.
+- Random question order.
+- Random option order.
+- Question repetition rules.
+- Passing marks.
+- Calculator availability.
+
+Ensure answer mappings remain correct when options are shuffled.
+
+Do not require internet or AI for generating mock tests from existing question banks.
+
+## 16. Real Examination Interface
+
+Create a professional mock test interface inspired by actual competitive examination systems.
+
+Include:
+
+- Examination timer.
+- Question number.
+- Question palette.
+- Section navigation.
+- Save and Next.
+- Previous Question.
+- Clear Response.
+- Mark for Review.
+- Save and Mark for Review.
+- Submit Test.
+- Question zoom.
+- Full-screen mode.
+- Scratchpad.
+- Virtual scientific calculator.
+- Automatic test saving.
+- Resume interrupted test.
+- Auto-submit when time expires.
+- Submission confirmation.
+- Unattempted question warning.
+
+Question palette statuses:
+
+- Not Visited.
+- Unanswered.
+- Answered.
+- Marked for Review.
+- Answered and Marked for Review.
+
+Support examination-specific marking rules.
+
+Implement GATE-style MCQ, MSQ and NAT answer interfaces.
+
+Create configurable templates for GATE, JEE, NEET, SSC, Banking and other examinations without falsely implying official affiliation.
+
+Provide two main modes:
+
+**Exam Mode:** Solutions remain hidden until submission.
+
+**Practice Mode:** Show answers and explanations immediately after each question.
+
+## 17. Advanced Test Result System
+
+After test submission, display:
+
+- Total score.
+- Maximum score.
+- Percentage.
+- Correct answers.
+- Incorrect answers.
+- Unattempted questions.
+- Total attempted questions.
+- Accuracy.
+- Negative marks.
+- Time consumed.
+- Average time per question.
+- Subject-wise scores.
+- Chapter-wise scores.
+- Topic-wise accuracy.
+- Question-type accuracy.
+- Difficulty-wise performance.
+- Marks lost due to incorrect answers.
+
+Include detailed graphical reports.
+
+Do not fabricate percentile, rank or national performance comparisons when real comparison data is unavailable.
+
+Allow result export as PDF or shareable report.
+
+Support historical test comparisons.
+
+## 18. AI Explanation and Solution Engine
+
+AI usage must be optional and cost-efficient.
+
+Solution priority:
+
+1. Original written solution from the uploaded book.
+2. Original QR-based video solution.
+3. Previously cached explanation.
+4. User-requested AI explanation.
+
+Provide explanation modes:
+
+- Short Explanation.
+- Detailed Explanation.
+- Step-by-Step Solution.
+- Formula Only.
+- Shortcut and Trick.
+- Beginner-Friendly Explanation.
+- Hindi Explanation.
+- English Explanation.
+- Hinglish Explanation.
+- Explain Why Other Options Are Incorrect.
+
+Support AI providers through a modular provider architecture.
+
+Possible providers:
+
+- Gemini.
+- OpenAI-compatible APIs.
+- Other supported AI providers.
+- Compatible local AI models.
+- User-provided API keys where secure integration is possible.
+
+Implement:
+
+- AI request caching.
+- Duplicate request prevention.
+- Rate limiting.
+- Token usage tracking.
+- Daily usage limits.
+- Error handling.
+- Retry mechanisms.
+- Provider switching.
+- Optional cloud AI.
+- Optional local AI.
+- Secure API key management.
+- Clear user consent before transmitting private document content.
+
+Never hardcode private production API keys in the APK.
+
+AI explanations must be marked as AI-generated and may require verification.
+
+## 19. AI Doubt Solving
+
+Allow users to ask questions about any mock question.
+
+Features:
+
+- Explain again.
+- Explain in simpler language.
+- Explain using an example.
+- Provide an alternative method.
+- Show formulas.
+- Generate a similar practice question.
+- Identify the concept.
+- Explain the user's mistake.
+- Ask follow-up questions.
+- Maintain question-specific conversation history.
+
+Provide mathematical rendering and supported diagram explanations.
+
+Cache responses where appropriate to minimize repeated API usage.
+
+## 20. Notes-to-Mock AI Generator
+
+Preserve the original LAKSHYA concept alongside the new PDF extraction system.
+
+Provide two separate conversion modes:
+
+**Extract Mode**
+
+Extract existing original questions from books and generate mock tests without mandatory AI usage.
+
+**Generate Mode**
+
+Use optional AI to generate new questions from theory, notes, chapters or study materials.
+
+Generate Mode should support:
+
+- MCQ generation.
+- MSQ generation.
+- Numerical questions.
+- True or False questions.
+- Conceptual questions.
+- Difficulty selection.
+- Subject selection.
+- Number of questions.
+- Explanation generation.
+- Answer-key generation.
+
+AI-generated questions must be clearly distinguished from original PYQs.
+
+## 21. Mistake Notebook
+
+Automatically save all incorrectly attempted questions into a personal Mistake Notebook.
+
+Features:
+
+- Wrong-question collection.
+- Subject-wise mistakes.
+- Chapter-wise mistakes.
+- Repeated mistake detection.
+- Personal mistake notes.
+- Original explanations.
+- QR video solutions.
+- AI explanations.
+- Retry incorrect questions.
+- Remove mastered questions.
+- Mistake history.
+- Revision reminders.
+
+Allow users to categorize mistakes as:
+
+- Conceptual mistake.
+- Calculation mistake.
+- Misread question.
+- Time-management mistake.
+- Guessing mistake.
+- Formula mistake.
+- Silly mistake.
+
+## 22. Smart Revision and Spaced Repetition
+
+Implement an intelligent revision system using local algorithms.
+
+Features:
+
+- Daily revision queue.
+- Spaced repetition.
+- Flashcards.
+- Formula revision.
+- Incorrect-question revision.
+- Weak-topic revision.
+- Bookmarked-question revision.
+- Adaptive intervals.
+- Mastery tracking.
+- Revision streak.
+- Revision notifications.
+- Custom study schedule.
+
+Prioritize questions based on:
+
+- Previous incorrect attempts.
+- Time since last revision.
+- Difficulty.
+- Confidence rating.
+- Repeated mistakes.
+- Examination date.
+
+The basic revision engine must work without AI or a server.
+
+## 23. Advanced Performance Analytics
+
+Create an analytics dashboard containing:
+
+- Daily performance.
+- Weekly performance.
+- Monthly performance.
+- Accuracy trend.
+- Score trend.
+- Study-time trend.
+- Subject mastery.
+- Topic mastery.
+- Strong subjects.
+- Weak subjects.
+- Speed versus accuracy.
+- Repeated mistakes.
+- Question difficulty analysis.
+- Examination readiness indicators.
+- Study consistency.
+- Book completion.
+- Revision effectiveness.
+
+Use charts such as:
+
+- Line charts.
+- Bar charts.
+- Radar charts.
+- Pie charts.
+- Calendar heatmaps.
+- Progress rings.
+
+Provide rule-based improvement suggestions without requiring AI.
+
+## 24. Mock Test Replay
+
+Record important test events locally.
+
+Track:
+
+- Question visited.
+- Time spent on each question.
+- Answers selected.
+- Answers changed.
+- Questions skipped.
+- Questions marked for review.
+- Navigation sequence.
+- Final submission time.
+
+Allow users to replay their examination attempt and analyze:
+
+- Where time was wasted.
+- Which correct answers were changed to incorrect answers.
+- Which questions were attempted unnecessarily.
+- Which sections consumed excessive time.
+- Whether skipping difficult questions could improve their strategy.
+
+Display a timeline of the complete attempt.
+
+## 25. Adaptive Mock Test Engine
+
+Generate personalized mock tests based on previous performance.
+
+The algorithm should prioritize:
+
+- Weak topics.
+- Repeated mistakes.
+- Low-accuracy subjects.
+- Slow-answering topics.
+- Unattempted questions.
+- Questions due for revision.
+- Difficult questions.
+
+Implement rule-based adaptive selection first.
+
+AI-based recommendations should remain optional.
+
+Ensure a balanced mix of weak and strong topics.
+
+## 26. Duel Arena – Multiplayer Competitive Mode
+
+Integrate an optional competitive examination battle system.
+
+Game modes:
+
+- 1v1 Question Battle.
+- Friend Challenge.
+- Random Matchmaking.
+- Rapid-Fire Battle.
+- Subject Battle.
+- Topic Battle.
+- Daily Challenge.
+- Group Competition.
+- Private Room.
+- Tournament Mode.
+
+Features:
+
+- Real-time question synchronization.
+- Countdown timer.
+- Scoreboard.
+- Accuracy-based scoring.
+- Speed-based bonus.
+- Room invitation codes.
+- Match history.
+- Player profiles.
+- Achievements.
+- Friend list.
+- Rematch.
+- Leaderboards.
+- Reconnection handling.
+- Anti-cheating protections.
+- Server-side score verification.
+- Report and block functionality.
+
+Use original, openly licensed or properly authorized shared question banks for multiplayer battles.
+
+Do not automatically share users' private copyrighted books with other players.
+
+Use virtual XP and rewards instead of real-money wagering.
+
+## 27. Gamification System
+
+Implement:
+
+- Experience points.
+- Levels.
+- Study streaks.
+- Daily missions.
+- Weekly challenges.
+- Achievements.
+- Subject mastery badges.
+- Revision rewards.
+- Mock completion rewards.
+- Personal records.
+- Study milestones.
+- Optional leaderboard.
+
+Avoid manipulative reward mechanisms.
+
+Do not penalize users excessively for missing a day.
+
+## 28. Offline-First Architecture
+
+The following features must work without internet after required local resources have been installed:
+
+- PDF import.
+- Local PDF parsing.
+- Supported offline OCR.
+- QR extraction.
+- Question-bank management.
+- Mock test generation.
+- Mock test attempts.
+- Result calculation.
+- Original written solutions.
+- Personal notes.
+- Bookmarks.
+- Mistake Notebook.
+- Analytics.
+- Spaced repetition.
+- Adaptive mock generation.
+- Local backup and restore.
+
+Internet should be required only for:
+
+- Cloud synchronization.
+- Online AI explanations.
+- Online QR video playback.
+- Multiplayer Duel Mode.
+- Online account authentication.
+- Remote notifications.
+- Optional online content.
+
+Display network availability and gracefully disable unavailable online features.
+
+## 29. Local Database Architecture
+
+Use SQLite with Drift or another suitable local database solution.
+
+Create properly indexed tables for:
+
+- Users.
+- Books.
+- Documents.
+- Chapters.
+- Subjects.
+- Topics.
+- Questions.
+- Question options.
+- Answers.
+- Solutions.
+- QR links.
+- Question images.
+- Mock tests.
+- Test sessions.
+- Test responses.
+- Attempt events.
+- Results.
+- Bookmarks.
+- Mistakes.
+- Revision schedules.
+- AI explanations.
+- AI conversations.
+- Study sessions.
+- Settings.
+- Import jobs.
+- Achievements.
+- Synchronization queue.
+
+Implement:
+
+- Database migrations.
+- Transactions.
+- Search indexing.
+- Pagination.
+- Data validation.
+- Backup.
+- Restore.
+- Duplicate prevention.
+- Efficient queries.
+- Safe deletion.
+- Database corruption recovery.
+
+## 30. Optional Cloud Backend
+
+Use Supabase for optional online functionality.
+
+Possible cloud services:
+
+- Authentication.
+- User profiles.
+- Cloud backup.
+- Multi-device synchronization.
+- Duel rooms.
+- Multiplayer matchmaking.
+- Leaderboards.
+- Friend lists.
+- Feedback.
+- Administrative management.
+
+Requirements:
+
+- Row Level Security.
+- Secure access policies.
+- Proper authorization.
+- Realtime optimization.
+- Rate limiting.
+- Secure server-side validation.
+- Minimal bandwidth usage.
+- Pagination.
+- Conflict resolution.
+- Incremental synchronization.
+- User-controlled cloud backup.
+
+Do not upload complete private books or PDFs to the cloud by default.
+
+Prefer local storage to reduce infrastructure costs.
+
+## 31. Smart Storage Manager
+
+Implement:
+
+- Storage usage dashboard.
+- Book storage breakdown.
+- Question-image storage breakdown.
+- Cached AI explanation management.
+- Duplicate file detection.
+- Image compression.
+- Temporary file cleanup.
+- Orphaned file removal.
+- Selective book deletion.
+- Clear cache.
+- Backup compression.
+- Local data export.
+- Low-storage warning.
+
+Never delete user documents without confirmation.
+
+## 32. Notification System
+
+Implement local notifications and optional Firebase Cloud Messaging.
+
+Notifications:
+
+- Study reminders.
+- Revision reminders.
+- Examination countdown.
+- Daily study target.
+- Pending mock tests.
+- Scheduled mock tests.
+- Duel invitations.
+- Achievement notifications.
+- Important announcements.
+- Application updates.
+
+Allow granular notification settings and quiet hours.
+
+## 33. Advanced Settings
+
+Organize settings into separate screens:
+
+**Appearance**
+
+- Theme.
+- AMOLED mode.
+- Accent colour.
+- Font size.
+- Animations.
+- Haptic feedback.
+- Mock test appearance.
+
+**Mock Test Settings**
+
+- Default timer.
+- Default marking scheme.
+- Auto-save.
+- Calculator.
+- Question order.
+- Option order.
+- Practice mode.
+
+**PDF Processing**
+
+- OCR language.
+- Parsing profile.
+- Image quality.
+- Automatic QR detection.
+- Confidence threshold.
+- Import batch size.
+
+**AI Settings**
+
+- AI provider.
+- Optional API key.
+- Explanation language.
+- Explanation detail.
+- Usage limits.
+- Cache management.
+- AI enable or disable.
+
+**Privacy and Security**
+
+- App lock.
+- Biometric authentication.
+- Cloud upload permissions.
+- Data export.
+- Delete account.
+- Delete local data.
+
+**Storage and Backup**
+
+- Local storage.
+- Backup.
+- Restore.
+- Cloud synchronization.
+- Cache cleanup.
+
+## 34. Owner-Only Admin Dashboard
+
+Create a secure owner-only administrative dashboard.
+
+Features:
+
+- Total registered users.
+- Active users.
+- Daily active users.
+- Monthly active users.
+- Application version statistics.
+- Active Duel rooms.
+- Total completed online matches.
+- AI request usage.
+- Optional cloud storage usage.
+- User feedback.
+- Crash reports.
+- Announcements.
+- User reports.
+- Ban and unban.
+- Feature flags.
+- Maintenance mode.
+- Remote configuration.
+- Minimum supported app version.
+- Application update information.
+
+Administrative permissions must be validated on the backend.
+
+Normal users must never gain admin access through client-side modifications.
+
+Do not expose users' private uploaded books or local study data to administrators.
+
+## 35. Monetization System
+
+Develop a sustainable monetization model without making basic exam preparation unusable.
+
+Free features:
+
+- Local PDF import.
+- Local question extraction.
+- Unlimited offline mock tests.
+- Basic performance analysis.
+- Original written solutions.
+- QR video solutions.
+- Mistake Notebook.
+- Basic revision tools.
+
+Premium features may include:
+
+- Advanced analytics.
+- Additional AI explanations.
+- Advanced AI-assisted extraction.
+- Premium themes.
+- Enhanced revision tools.
+- Optional cloud backup.
+- Advanced Duel customization.
+- Teacher tools.
+- Advanced export formats.
+
+Advertising:
+
+- Optional AdMob integration.
+- Rewarded ads for additional AI credits.
+- Limited advertisements outside active examinations.
+- No advertisements during mock tests.
+- No intrusive full-screen advertisements while answering questions.
+- Ad-free premium purchase.
+
+Implement Google Play Billing for eligible digital purchases.
+
+Use transparent pricing and consumption limits.
+
+Do not promise unlimited cloud AI usage unless the infrastructure can support it.
+
+## 36. Teacher and Coaching Institute Mode
+
+Provide optional advanced tools for teachers.
+
+Features:
+
+- Create custom question banks.
+- Import question papers.
+- Create branded mock tests.
+- Configure marking schemes.
+- Schedule examinations.
+- Share authorized tests with students.
+- Class performance reports.
+- Individual student reports.
+- Result export.
+- Question editing.
+- Answer-key management.
+
+Implement proper privacy controls for student data.
+
+## 37. Performance Optimization
+
+Optimize the application for budget Android devices.
+
+Requirements:
+
+- Lazy loading.
+- Efficient list rendering.
+- Image caching.
+- Background Dart isolates.
+- Memory-efficient PDF rendering.
+- Page-by-page PDF processing.
+- Batched OCR operations.
+- Efficient SQLite indexes.
+- Pagination.
+- Reduced application startup time.
+- Minimal network calls.
+- Reusable UI components.
+- On-demand resource loading.
+- Automatic temporary file cleanup.
+- Smooth animations.
+- Configurable image quality.
+- Low-memory handling.
+- Battery-efficient background processing.
+- Reliable task recovery.
+
+Do not freeze the UI while importing or processing large books.
+
+## 38. Security and Privacy
+
+Implement:
+
+- Secure authentication.
+- Secure token storage.
+- Encrypted storage for sensitive credentials.
+- HTTPS for network communications.
+- Input validation.
+- Safe URL handling.
+- Malicious file protection.
+- File size validation.
+- Secure database policies.
+- Server-side authorization.
+- API rate limiting.
+- Secure backups.
+- Optional biometric app lock.
+- Privacy-friendly analytics.
+- Explicit permission requests.
+- User-controlled data deletion.
+- User-controlled data export.
+
+Request only necessary Android permissions.
+
+Do not collect personal information unnecessarily.
+
+Never expose API secrets, service-role keys or administrative credentials in client code.
+
+Follow Google Play privacy, data safety and user-generated content requirements.
+
+Clearly disclose external AI processing and third-party services.
+
+## 39. Copyright and Content Protection
+
+LAKSHYA is a personal study and examination preparation tool.
+
+Requirements:
+
+- Process users' privately imported study material locally by default.
+- Do not publicly redistribute copyrighted PYQ books.
+- Do not create public question banks from private uploaded books without authorization.
+- Respect publisher QR video access restrictions.
+- Do not bypass paid educational content restrictions.
+- Preserve source references.
+- Support content reporting for shared question banks.
+- Use original or properly licensed bundled content.
+- Provide appropriate attribution for external libraries and licensed assets.
+
+## 40. Recommended Technology Stack
+
+Frontend:
+
+- Flutter.
+- Dart.
+- Material Design 3.
+- Riverpod or Bloc.
+- GoRouter.
+
+Local processing:
+
+- Suitable PDF parsing and rendering libraries.
+- Google ML Kit for supported on-device OCR.
+- ZXing or compatible barcode scanning library.
+- Regular expressions.
+- Dart isolates.
+- LaTeX rendering.
+
+Database:
+
+- SQLite.
+- Drift.
+- Secure local storage.
+
+Optional backend:
+
+- Supabase.
+- PostgreSQL.
+- Supabase Realtime.
+- Secure server-side functions.
+- Firebase Cloud Messaging.
+
+AI:
+
+- Modular Gemini integration.
+- OpenAI-compatible provider interface.
+- Optional compatible local AI models.
+- Cached explanations.
+
+Video solutions:
+
+- Flutter video player for authorized media.
+- Official YouTube embedding.
+- Secure in-app browser or external browser.
+
+Analytics:
+
+- FL Chart or equivalent.
+
+Monetization:
+
+- Google AdMob.
+- Google Play Billing.
+
+Select compatible library versions and verify commercial licensing before implementation.
+
+## 41. Testing Requirements
+
+Implement comprehensive testing.
+
+Test categories:
+
+- Unit tests.
+- Widget tests.
+- Integration tests.
+- Database migration tests.
+- PDF parsing tests.
+- OCR tests.
+- QR mapping tests.
+- Answer-key mapping tests.
+- Mock scoring tests.
+- Timer accuracy tests.
+- Numerical answer validation.
+- Multiple correct answer validation.
+- Offline functionality tests.
+- Import interruption recovery.
+- Large document processing.
+- Low-memory behaviour.
+- Cloud synchronization.
+- Multiplayer scoring.
+- Authentication.
+- Security rules.
+- Payment flow.
+- Accessibility.
+
+Test with different PDF formats, including:
+
+- Single-column books.
+- Multi-column books.
+- Scanned PDFs.
+- Books with separate answer keys.
+- Mathematical question papers.
+- Diagram-heavy question banks.
+- QR-based solution books.
+- Books with inconsistent numbering.
+- Poor-quality scans.
+
+Use lawful test documents and properly licensed sample datasets.
+
+## 42. Error Handling and Reliability
+
+Handle:
+
+- Invalid PDFs.
+- Corrupted documents.
+- Unsupported file formats.
+- Missing answer keys.
+- Incorrect OCR results.
+- Unrecognized question patterns.
+- Broken QR links.
+- Expired video links.
+- Unsupported video embedding.
+- AI quota exhaustion.
+- AI service unavailability.
+- Network failures.
+- Database errors.
+- Storage limitations.
+- Application crashes.
+- Interrupted mock tests.
+- Multiplayer disconnections.
+- Cloud synchronization conflicts.
+
+Show clear and actionable error messages.
+
+Never silently discard user data.
+
+## 43. Required Project Deliverables
+
+Provide:
+
+- Complete Flutter source code.
+- Organized project folder structure.
+- Android configuration files.
+- Local database implementation.
+- PDF parsing engine.
+- OCR integration.
+- QR extraction and mapping engine.
+- Mock test engine.
+- Question verification editor.
+- AI provider architecture.
+- Optional cloud integration.
+- Supabase SQL migrations and security policies.
+- Secure authentication.
+- Analytics engine.
+- Revision engine.
+- Duel Mode implementation.
+- Owner-only admin dashboard.
+- Monetization integration.
+- Sample test documents.
+- Automated tests.
+- README documentation.
+- Installation instructions.
+- Environment configuration template.
+- API configuration instructions.
+- Android APK build instructions.
+- Android App Bundle build instructions.
+- Play Store publishing checklist.
+- Privacy policy template.
+- Third-party license attribution.
+- Feature implementation status report.
+- Known limitations report.
+
+## 44. Development Phases
+
+**Phase 1 – Core Offline Application**
+
+- Premium UI.
+- Local database.
+- PDF import.
+- Text extraction.
+- Question extraction.
+- Answer-key detection.
+- QR extraction.
+- Verification editor.
+- Mock test engine.
+- Results.
+- Original solutions.
+
+**Phase 2 – Advanced Study Features**
+
+- Mistake Notebook.
+- Advanced analytics.
+- Mock Test Replay.
+- Bookmarks.
+- Revision system.
+- Adaptive mock tests.
+- Exam-specific interfaces.
+- Storage management.
+
+**Phase 3 – Optional AI Features**
+
+- AI explanations.
+- AI doubt solving.
+- Notes-to-mock generation.
+- AI-assisted extraction.
+- Explanation caching.
+- AI usage management.
+
+**Phase 4 – Online Features**
+
+- Authentication.
+- Optional cloud synchronization.
+- Duel Arena.
+- Friends.
+- Leaderboards.
+- Notifications.
+- Owner admin dashboard.
+
+**Phase 5 – Monetization and Production Release**
+
+- AdMob.
+- Google Play Billing.
+- Premium features.
+- Privacy compliance.
+- Performance optimization.
+- Security testing.
+- APK and AAB builds.
+- Play Store preparation.
+
+## 45. Final Implementation Instructions
+
+Act as a senior Flutter developer, Android engineer, database architect, AI integration engineer, UI/UX designer and quality assurance engineer.
+
+Build LAKSHYA as a real, maintainable and production-oriented application rather than a demonstration.
+
+Follow these rules:
+
+1. Do not use fake or hardcoded production data.
+2. Do not create non-functional buttons.
+3. Do not claim unfinished features are complete.
+4. Do not use generative AI where local algorithms are sufficient.
+5. Do not require internet for offline features.
+6. Do not expose API keys.
+7. Do not upload private documents without permission.
+8. Do not replace working features unnecessarily.
+9. Do not introduce avoidable paid dependencies.
+10. Keep the application optimized for low-end Android devices.
+11. Make all major features modular and extensible.
+12. Verify the correctness of examination scoring.
+13. Preserve original questions and answer keys.
+14. Clearly identify unverified extracted content.
+15. Provide fallback mechanisms for unsupported PDF formats.
+16. Provide complete setup and build documentation.
+17. Run available automated tests before reporting completion.
+18. Document features requiring external credentials or manual configuration.
+19. Report actual implementation status honestly.
+20. Do not claim that an APK has been successfully built or tested unless it has actually been built or tested.
+
+If an existing LAKSHYA project is supplied, audit its source code first. Preserve all working features, improve the architecture where necessary and integrate the new features without breaking existing functionality.
+
+The final goal is to create a premium, offline-first, universal exam preparation application capable of converting personal PYQ books into interactive test series, preserving original solutions, integrating QR video explanations and providing optional AI-powered learning assistance.
+
+**LAKSHYA — Don't buy another test series. Turn your own books into one.**

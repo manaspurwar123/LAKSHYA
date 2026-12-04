@@ -1,0 +1,6 @@
+{
+  "name": "LAKSHYA — Universal Exam Preparation Platform",
+  "description": "Any Book. Any Exam. Unlimited Mock Tests. Offline-first exam preparation platform that converts PYQ books, PDFs, notes, and QR solution sheets into interactive mock tests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
